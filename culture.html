@@ -75,20 +75,29 @@
 				gap: 0.6em;
 				margin: 1.5em 0 0.5em;
 			}
-			/* Category buttons use the site's .card-button style (same as the Email buttons on Contact).
-			   The selected category is shown at full strength, the others a little lighter. */
-			.photo-filter .card-button {
+			/* Category buttons: light teal, same style as the section title icons */
+			.photo-filter .filter-chip {
+				display: inline-block;
+				background-color: rgba(39, 129, 145, 0.06);
+				border: none;
+				border-bottom: none;
+				color: rgba(39, 129, 145, 0.75) !important;
+				border-radius: 2em;
+				padding: 0.25em 1.1em;
+				font-size: 0.95em;
+				font-weight: 400;
+				line-height: 1.8;
+				text-decoration: none;
 				cursor: pointer;
-				transition: opacity 0.25s;
+				transition: background-color 0.25s, color 0.25s;
 			}
-			.photo-filter .card-button i {
+			.photo-filter .filter-chip i {
 				margin-right: 0.4em;
 			}
-			.photo-filter .card-button:not(.active) {
-				opacity: 0.55;
-			}
-			.photo-filter .card-button:hover {
-				opacity: 1;
+			.photo-filter .filter-chip:hover,
+			.photo-filter .filter-chip.active {
+				background-color: rgba(39, 129, 145, 0.15);
+				color: #278191 !important;
 			}
 
 			/* One block per photo category */
@@ -112,7 +121,7 @@
 				justify-content: center;
 				width: 2em;
 				height: 2em;
-				border-radius: 0.3em;
+				border-radius: 50%;
 				background-color: rgba(39, 129, 145, 0.06);
 				color: rgba(39, 129, 145, 0.75);
 				font-size: 0.9em;
@@ -609,13 +618,13 @@
 
 							<!-- Category buttons -->
 							<div class="photo-filter">
-								<a class="card-button active" href="#" role="button" data-category="all">All</a>
-								<a class="card-button" href="#" role="button" data-category="scientists"><i class="fas fa-users"></i>MAdS Scientists</a>
-								<a class="card-button" href="#" role="button" data-category="presentations"><i class="fas fa-globe-americas"></i>MAdS Out and About</a>
-								<a class="card-button" href="#" role="button" data-category="fun"><i class="fas fa-smile"></i>Day to Day at MAdS</a>
-								<a class="card-button" href="#" role="button" data-category="art"><i class="fas fa-palette"></i>MAdS Art Gallery</a>
-								<a class="card-button" href="#" role="button" data-category="events"><i class="fas fa-calendar-alt"></i>MAdS Events</a>
-								<a class="card-button" href="#" role="button" data-category="mascots"><i class="fas fa-paw"></i>MAdS Mascots</a>
+								<a class="filter-chip active" href="#" role="button" data-category="all">All</a>
+								<a class="filter-chip" href="#" role="button" data-category="scientists"><i class="fas fa-users"></i>MAdS Scientists</a>
+								<a class="filter-chip" href="#" role="button" data-category="presentations"><i class="fas fa-globe-americas"></i>MAdS Out and About</a>
+								<a class="filter-chip" href="#" role="button" data-category="fun"><i class="fas fa-smile"></i>Day to Day at MAdS</a>
+								<a class="filter-chip" href="#" role="button" data-category="art"><i class="fas fa-palette"></i>MAdS Art Gallery</a>
+								<a class="filter-chip" href="#" role="button" data-category="events"><i class="fas fa-calendar-alt"></i>MAdS Events</a>
+								<a class="filter-chip" href="#" role="button" data-category="mascots"><i class="fas fa-paw"></i>MAdS Mascots</a>
 							</div>
 
 							<!-- To add a photo to a category:
@@ -810,6 +819,26 @@
 										<div class="album-cover-title">
 											<strong>MAdSGiving</strong>
 											<span>Click to see the album</span>
+										</div>
+									</div>
+
+									<!-- Album: click the cover to see all photos of the "farewellozlem" group -->
+									<div class="album-cover" id="album-farewellozlem" data-date="2026-08" onclick="openLightbox('farewellozlem', 0)" tabindex="0" role="button" aria-label="Open album: Farewell, Ozlem">
+										<img src="images/farewell-ozlem-01.jpg" alt="The MAdS team in party hats at the farewell for Ozlem Oyardi" />
+										<span class="album-count"><i class="fas fa-images"></i>1 photo</span>
+										<div class="album-cover-title">
+											<strong>Farewell, Ozlem</strong>
+											<span>Click to see the album</span>
+										</div>
+									</div>
+
+									<!-- Album: click the cover to see all photos of the "nebtrip2025" group -->
+									<div class="album-cover" id="album-nebtrip2025" data-date="2025-07" onclick="openLightbox('nebtrip2025', 0)" tabindex="0" role="button" aria-label="Open album: MAdS TRIP: New England Biolabs">
+										<img src="images/neb-trip-2025-01.jpg" alt="The MAdS team in front of New England Biolabs in Ipswich, MA" />
+										<span class="album-count"><i class="fas fa-images"></i>2 photos</span>
+										<div class="album-cover-title">
+											<strong>MAdS TRIP: New England Biolabs</strong>
+											<span>Ipswich, MA · Click to see the album</span>
 										</div>
 									</div>
 
@@ -1031,6 +1060,15 @@
 					{ src: 'images/madsgiving-05.jpg', caption: 'MAdSGiving 2025: true science chefs in this lab!' },
 					{ src: 'images/madsgiving-06.jpg', caption: 'Arezou is our official baker! Delicious and beautiful. We loved it, Arezou!' },
 				],
+				// Album "Farewell, Ozlem"
+				farewellozlem: [
+					{ src: 'images/farewell-ozlem-01.jpg', caption: 'Farewell, Ozlem! Thank you for all the great work over the past months.' },
+				],
+				// Album "MAdS TRIP: New England Biolabs"
+				nebtrip2025: [
+					{ src: 'images/neb-trip-2025-01.jpg', caption: 'Our first MAdS TRIP: visiting New England Biolabs in Ipswich, MA!' },
+					{ src: 'images/neb-trip-2025-02.jpg', caption: 'All aboard for our first lab trip!' },
+				],
 				// Album "NEB Symposium 2026: Unorthodox Genomes"
 				neb2026: [
 					{ src: 'images/neb-2026-01.jpg', caption: 'The MAdS team was there!' },
@@ -1098,8 +1136,20 @@
 				document.getElementById('lightbox').classList.add('active');
 			}
 
+			// When an album was opened from the News page (culture.html?from=news#album-...),
+			// closing it takes the visitor straight back to News, where they were.
+			const cameFromNews = new URLSearchParams(location.search).get('from') === 'news';
+
 			function closeLightbox() {
 				document.getElementById('lightbox').classList.remove('active');
+				if (cameFromNews && location.hash.indexOf('#album-') === 0) {
+					if (document.referrer.indexOf('news.html') !== -1 && history.length > 1) {
+						history.back();
+					} else {
+						location.href = 'news.html';
+					}
+					return;
+				}
 				if (location.hash.indexOf('#album-') === 0) {
 					history.replaceState(null, '', location.pathname + location.search);
 				}

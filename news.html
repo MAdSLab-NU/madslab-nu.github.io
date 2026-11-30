@@ -41,12 +41,6 @@
 			.news-year-section.hidden {
 				display: none;
 			}
-			.news-hint {
-				font-size: 0.9em;
-				color: #888;
-				font-style: italic;
-				margin: 0.5em 0 0;
-			}
 
 			/* ===== Timeline ===== */
 			.timeline {
@@ -76,8 +70,10 @@
 				margin: 0 auto 1.5em;
 				padding: 0.15em 1.1em;
 				border-radius: 2em;
-				background: #278191;
-				color: #fff !important;
+				/* light teal, same family as the icons (solid so the line does not show through) */
+				background: #e9f2f4;
+				color: #278191 !important;
+				border: 3px solid #fff;
 				font-size: 1.8em;
 				font-weight: 600;
 				letter-spacing: 1px;
@@ -101,15 +97,16 @@
 				width: 2.6em;
 				height: 2.6em;
 				border-radius: 50%;
-				background: #278191;
-				color: #fff;
+				/* light teal, same family as the Culture buttons (solid so the line does not show through) */
+				background: #e9f2f4;
+				color: rgba(39, 129, 145, 0.8);
 				border: 3px solid #fff;
 				display: flex;
 				align-items: center;
 				justify-content: center;
 				font-size: 1em;
 				z-index: 1;
-				transition: transform 0.25s ease;
+				transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 			}
 			.tl-item.right .tl-icon {
 				right: auto;
@@ -203,6 +200,8 @@
 			}
 			.tl-item.open .tl-icon {
 				transform: scale(1.15);
+				background: #d3e6ea;
+				color: #278191;
 			}
 			@media (hover: hover) {
 				.tl-item:hover .tl-card {
@@ -216,6 +215,8 @@
 				}
 				.tl-item:hover .tl-icon {
 					transform: scale(1.15);
+					background: #d3e6ea;
+					color: #278191;
 				}
 			}
 			/* Phones: line on the left, all cards on the right */
@@ -383,7 +384,7 @@
 
 						<header>
 							<h2>News</h2>
-							<p style="font-size: 1.2em; font-style: italic; color: #666; margin-bottom: 0.2em;">Exciting things are always happening in the MAdS LAB. Here is what we have been up to:</p>
+							<p style="font-size: 1.2em; font-style: italic; color: #666; margin-bottom: 0.2em;">Here is what we have been up to:</p>
 						</header>
 
 						<!-- Year filter: add a card-button here when you add a new year, e.g.
@@ -395,8 +396,6 @@
 							<a class="card-button" href="#" role="button" data-year="2024">2024</a>
 						</div>
 
-						<p class="news-hint">Hover over an event (or tap it on your phone) to read more.</p>
-
 						<!-- To add a news item, copy one tl-item and put it inside the right year, newest first.
 						     Alternate "tl-item" and "tl-item right" so the cards zigzag along the line.
 						<div class="tl-item">
@@ -406,7 +405,7 @@
 								<h4>Short title</h4>
 								<div class="tl-body"><p>Full news text here!</p></div>
 								(If the event has an album on the Culture page, end tl-body with:
-								 <a class="tl-photos" href="culture.html#album-ALBUMNAME"><i class="fas fa-images"></i>See the photos</a>
+								 <a class="tl-photos" href="culture.html?from=news#album-ALBUMNAME"><i class="fas fa-images"></i>See the photos</a>
 								 and add <i class="fas fa-camera"></i> at the end of tl-meta.)
 							</div>
 						</div>
@@ -442,9 +441,9 @@
 								<div class="tl-item">
 									<div class="tl-icon"><i class="fas fa-plane"></i></div>
 									<div class="tl-card" tabindex="0">
-										<span class="tl-meta">August 2026 · Farewell</span>
+										<span class="tl-meta">August 2026 · Farewell <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>Farewell, Ozlem!</h4>
-										<div class="tl-body"><p>Ozlem Oyardi is heading back to Turkey. Thank you, Ozlem, for all the great work over the past months!</p></div>
+										<div class="tl-body"><p>Ozlem Oyardi is heading back to Turkey. Thank you, Ozlem, for all the great work over the past months!</p><a class="tl-photos" href="culture.html?from=news#album-farewellozlem"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -453,7 +452,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">July 2026 · Conference <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>Protein Society Symposium (PS40)</h4>
-										<div class="tl-body"><p>Prof. Thiago Santos, Liana Annable, and Amy Ballesteros attended the <a href="https://ps.memberclicks.net/program-ps40" target="_blank" rel="noopener noreferrer">Protein Society Annual Symposium 2026 (PS40)</a>, celebrating the Society's 40th anniversary here in Boston! Liana and Amy presented posters and represented the MAdS team.</p><a class="tl-photos" href="culture.html#album-ps40"><i class="fas fa-images"></i>See the photos</a></div>
+										<div class="tl-body"><p>Thiago Santos, Liana Annable, and Amy Ballesteros attended the <a href="https://ps.memberclicks.net/program-ps40" target="_blank" rel="noopener noreferrer">Protein Society Annual Symposium 2026 (PS40)</a>, celebrating the Society's 40th anniversary here in Boston! Liana and Amy presented posters and represented the MAdS team.</p><a class="tl-photos" href="culture.html?from=news#album-ps40"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -462,7 +461,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">July 2026 · Conference</span>
 										<h4>CBDMicro 2026 in Manaus</h4>
-										<div class="tl-body"><p>The MAdS team was represented by our Thiago duo, Prof. Thiago Santos and Thiago Sousa, at the <a href="https://cbdmicro26.com.br/" target="_blank" rel="noopener noreferrer">1st Brazilian Congress of Microbial Diversity (CBDMicro 2026)</a>, "Perspectives and Challenges in the Face of Climate Change," in Manaus, Brazil! Thiago Sousa presented a poster.</p></div>
+										<div class="tl-body"><p>The MAdS team was represented by our Thiago duo, Thiago Santos and Thiago Sousa, at the <a href="https://cbdmicro26.com.br/" target="_blank" rel="noopener noreferrer">1st Brazilian Congress of Microbial Diversity (CBDMicro 2026)</a>, "Perspectives and Challenges in the Face of Climate Change," in Manaus, Brazil! Thiago Sousa presented a poster.</p></div>
 									</div>
 								</div>
 
@@ -498,7 +497,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">April 2026 · Conference <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>RISE 2026</h4>
-										<div class="tl-body"><p>Amalia Costa and Ben Loew represented the MAdS team at <a href="https://undergraduate.northeastern.edu/research/rise-2025" target="_blank" rel="noopener noreferrer">RISE 2026</a>, Northeastern's Research, Innovation, and Scholarship Expo!</p><a class="tl-photos" href="culture.html#album-rise2026"><i class="fas fa-images"></i>See the photos</a></div>
+										<div class="tl-body"><p>Amalia Costa and Ben Loew represented the MAdS team at <a href="https://undergraduate.northeastern.edu/research/rise-2025" target="_blank" rel="noopener noreferrer">RISE 2026</a>, Northeastern's Research, Innovation, and Scholarship Expo!</p><a class="tl-photos" href="culture.html?from=news#album-rise2026"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -507,7 +506,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">March 2026 · Conference <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>ACS Spring 2026 in Atlanta</h4>
-										<div class="tl-body"><p>Arezou Dilmaghani-Marand represented the MAdS team at the <a href="https://www.acs.org/events/spring.html" target="_blank" rel="noopener noreferrer">American Chemical Society Spring 2026 meeting (ACS Spring 2026)</a> in Atlanta, where she presented a poster!</p><a class="tl-photos" href="culture.html#album-acs2026"><i class="fas fa-images"></i>See the photos</a></div>
+										<div class="tl-body"><p>Arezou Dilmaghani-Marand represented the MAdS team at the <a href="https://www.acs.org/events/spring.html" target="_blank" rel="noopener noreferrer">American Chemical Society Spring 2026 meeting (ACS Spring 2026)</a> in Atlanta, where she presented a poster!</p><a class="tl-photos" href="culture.html?from=news#album-acs2026"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -516,7 +515,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">March 2026 · Symposium <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>NEB Symposium</h4>
-										<div class="tl-body"><p>The MAdS team attended the <a href="https://www.neb.com/en/events/unorthodox-genomes-redefining-life" target="_blank" rel="noopener noreferrer">New England Biolabs 2026 Symposium, "Unorthodox Genomes: Redefining Life"</a>, in Boston.</p><a class="tl-photos" href="culture.html#album-neb2026"><i class="fas fa-images"></i>See the photos</a></div>
+										<div class="tl-body"><p>The MAdS team attended the <a href="https://www.neb.com/en/events/unorthodox-genomes-redefining-life" target="_blank" rel="noopener noreferrer">New England Biolabs 2026 Symposium, "Unorthodox Genomes: Redefining Life"</a>, in Boston.</p><a class="tl-photos" href="culture.html?from=news#album-neb2026"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -541,7 +540,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">December 2025 · Conference <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>HHMI Science Meeting</h4>
-										<div class="tl-body"><p>Amy Ballesteros represented the MAdS team at the HHMI Science Meeting, where she presented a poster!</p><a class="tl-photos" href="culture.html#album-hhmi2025"><i class="fas fa-images"></i>See the photos</a></div>
+										<div class="tl-body"><p>Amy Ballesteros represented the MAdS team at the HHMI Science Meeting, where she presented a poster!</p><a class="tl-photos" href="culture.html?from=news#album-hhmi2025"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -575,9 +574,9 @@
 								<div class="tl-item">
 									<div class="tl-icon"><i class="fas fa-bus"></i></div>
 									<div class="tl-card" tabindex="0">
-										<span class="tl-meta">July 2025 · Lab Trip</span>
+										<span class="tl-meta">July 2025 · Lab Trip <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>First MAdS TRIP: NEB</h4>
-										<div class="tl-body"><p>MAdS TRIP! Our first lab trip took us to <a href="https://www.neb.com" target="_blank" rel="noopener noreferrer">New England Biolabs</a> in Ipswich, MA, to visit their facilities. Thank you, NEB, for welcoming our team and giving us such a great opportunity!</p></div>
+										<div class="tl-body"><p>MAdS TRIP! Our first lab trip took us to <a href="https://www.neb.com" target="_blank" rel="noopener noreferrer">New England Biolabs</a> in Ipswich, MA, to visit their facilities. Thank you, NEB, for welcoming our team and giving us such a great opportunity!</p><a class="tl-photos" href="culture.html?from=news#album-nebtrip2025"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -586,7 +585,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">June 2025 · Lab News <i class="fas fa-camera" aria-label="has photos"></i></span>
 										<h4>A new home in EXP</h4>
-										<div class="tl-body"><p>The MAdS LAB has a new home! We moved (just across the T tracks) to the EXP building and are happy to be sharing space with our friends at the <a href="https://iphi.northeastern.edu" target="_blank" rel="noopener noreferrer">Institute for Plant-Human Interface (IPHI)</a>.</p><a class="tl-photos" href="culture.html#album-moving"><i class="fas fa-images"></i>See the photos</a></div>
+										<div class="tl-body"><p>The MAdS LAB has a new home! We moved (just across the T tracks) to the EXP building and are happy to be sharing space with our friends at the <a href="https://iphi.northeastern.edu" target="_blank" rel="noopener noreferrer">Institute for Plant-Human Interface (IPHI)</a>.</p><a class="tl-photos" href="culture.html?from=news#album-moving"><i class="fas fa-images"></i>See the photos</a></div>
 									</div>
 								</div>
 
@@ -604,7 +603,7 @@
 									<div class="tl-card" tabindex="0">
 										<span class="tl-meta">April 2025 · Conference</span>
 										<h4>26th NSCRC</h4>
-										<div class="tl-body"><p>Prof. Thiago Santos, Liana Annable, and Bakar Abbasi represented the MAdS team at the 26th Northeast Student Chemistry Research Conference (NSCRC), organized by the <a href="https://www.nesacs.org" target="_blank" rel="noopener noreferrer">Northeastern Section of the American Chemical Society (NESACS)</a> and held here at Northeastern University. Liana and Bakar presented a poster!</p></div>
+										<div class="tl-body"><p>Thiago Santos, Liana Annable, and Bakar Abbasi represented the MAdS team at the 26th Northeast Student Chemistry Research Conference (NSCRC), organized by the <a href="https://www.nesacs.org" target="_blank" rel="noopener noreferrer">Northeastern Section of the American Chemical Society (NESACS)</a> and held here at Northeastern University. Liana and Bakar presented a poster!</p></div>
 									</div>
 								</div>
 
