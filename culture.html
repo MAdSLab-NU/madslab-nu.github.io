@@ -447,7 +447,22 @@
 				color: rgba(255,255,255,0.6);
 				font-style: italic;
 			}
+			/* Album opened from the News page: show only the photo viewer, not the Culture page behind it */
+			html.album-direct,
+			html.album-direct body {
+				background: #000;
+			}
+			html.album-direct #page-wrapper > *:not(#lightbox) {
+				visibility: hidden;
+			}
 		</style>
+		<script>
+			// Runs before the page is drawn, so the top of the Culture page never flashes
+			// when a visitor comes from News to see an album.
+			if (/[?&]from=news/.test(location.search) && location.hash.indexOf('#album-') === 0) {
+				document.documentElement.classList.add('album-direct');
+			}
+		</script>
 	</head>
 	<body class="no-sidebar is-preload">
 		<div id="page-wrapper">
@@ -777,7 +792,7 @@
 
 									<div class="masonry-item" data-date="2026-12" onclick="openLightbox('fun', 3)">
 										<img src="images/fun-one-screen.jpg" alt="Three MAdS LAB members huddled together, staring at the same computer screen" />
-										<div class="masonry-caption">When the sequencing results are finally up and everyone needs to see them first.</div>
+										<div class="masonry-caption">When the PCR results are finally up and everyone needs to see them first.</div>
 									</div>
 								</div>
 							</div>
@@ -1009,7 +1024,7 @@
 					{ src: 'images/fun-style.jpg', caption: 'Science and style go hand in hand around here!' },
 					{ src: 'images/fun-qual-prep.jpg', caption: 'Let’s help Arezou get ready for her qualifying exam! Go, MAdS Team!' },
 					{ src: 'images/fun-welcome-back-thiago.jpg', caption: 'Ready to welcome Little Thiago back!' },
-					{ src: 'images/fun-one-screen.jpg', caption: 'When the sequencing results are finally up and everyone needs to see them first.' },
+					{ src: 'images/fun-one-screen.jpg', caption: 'When the PCR results are finally up and everyone needs to see them first.' },
 				],
 				// Album "On the EXP Screens"
 				expscreens: [
@@ -1148,7 +1163,7 @@
 			function closeLightbox() {
 				document.getElementById('lightbox').classList.remove('active');
 				if (cameFromNews && location.hash.indexOf('#album-') === 0) {
-					if (document.referrer.indexOf('news.html') !== -1 && history.length > 1) {
+					if (/\/news(\.html)?([?#]|$)/.test(document.referrer) && history.length > 1) {
 						history.back();
 					} else {
 						location.href = 'news.html';
@@ -1272,7 +1287,7 @@
 				});
 			});
 
-			window.addEventListener('load', openAlbumFromHash);
+			openAlbumFromHash();
 			window.addEventListener('hashchange', openAlbumFromHash);
 
 			document.querySelector('.hero-scroll').addEventListener('click', function(e) {

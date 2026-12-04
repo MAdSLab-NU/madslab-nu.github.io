@@ -373,7 +373,7 @@
 					<span>Scroll Down</span>
 					<div class="arrow">&#8964;</div>
 				</a>
-				<div id="page-hero-caption">Building science, one brick at a time. | Credit: Photo by TMAdS</div>
+				<div id="page-hero-caption">Building science, one brick at a time. | Credit: Tmads</div>
 			</div>
 
 			<!-- Main -->
@@ -743,6 +743,36 @@
 					}
 				});
 			});
+
+			// "See the photos": remember where the visitor was, so that coming back from
+			// the album (Culture page) returns to the same spot with the same card open.
+			document.querySelectorAll('.tl-photos').forEach(function(link) {
+				link.addEventListener('click', function() {
+					try {
+						const items = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
+						sessionStorage.setItem('newsReturn', JSON.stringify({
+							y: window.scrollY,
+							item: items.indexOf(link.closest('.tl-item'))
+						}));
+					} catch (err) {}
+				});
+			});
+
+			function restoreNewsPosition() {
+				let saved = null;
+				try {
+					saved = JSON.parse(sessionStorage.getItem('newsReturn'));
+					sessionStorage.removeItem('newsReturn');
+				} catch (err) {}
+				if (!saved) return;
+				const items = document.querySelectorAll('.tl-item');
+				if (saved.item >= 0 && items[saved.item]) items[saved.item].classList.add('open');
+				window.scrollTo(0, saved.y);
+				// once more after the page finishes settling (fonts, images)
+				setTimeout(function() { window.scrollTo(0, saved.y); }, 150);
+			}
+			if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+			window.addEventListener('pageshow', restoreNewsPosition);
 
 			document.querySelector('.hero-scroll').addEventListener('click', function(e) {
 				e.preventDefault();
