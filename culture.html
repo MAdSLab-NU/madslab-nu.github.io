@@ -466,7 +466,6 @@
 						<li><a href="team.html">Team</a></li>
 						<li><a href="publications.html">Publications</a></li>
 						<li><a href="news.html">News</a></li>
-						<li><a href="resources.html">Resources</a></li>
 						<li class="active"><a href="culture.html">Culture</a></li>
 						<li><a href="contact.html">Contact</a></li>
 						<li><a href="lab.html">IntraLab</a></li>
@@ -568,7 +567,7 @@
 									<cite>Liana Annable, 2024</cite>
 								</blockquote>
 								<blockquote class="pearl">
-									<p>(<em>more coming soon)</p>
+									<p>(<em>more coming soon</em>)</p>
 									<cite></cite>
 								</blockquote>
 							</div>
@@ -638,6 +637,8 @@
 							     3. Add a matching line to that group's list in the script at the bottom of the page.
 							     4. Add data-date="YEAR-MONTH" (for example data-date="2026-07") to the photo or album:
 							        newer photos and albums appear first, starting at the top left.
+							     Albums with only one photo automatically hide the photo count and the
+							     "Click to see the album" hint; they come back as soon as a second photo is added.
 							-->
 
 							<!-- ===== MAdS Scientists (one album of group photos per year) ===== -->
@@ -688,16 +689,6 @@
 										<span class="album-count"><i class="fas fa-images"></i>1 photo</span>
 										<div class="album-cover-title">
 											<strong>Protein Society Symposium 2026 (PS40)</strong>
-											<span>Boston, MA · Click to see the album</span>
-										</div>
-									</div>
-
-									<!-- Album: click the cover to see all photos of the "rise2026" group -->
-									<div class="album-cover" id="album-rise2026" data-date="2026-04" onclick="openLightbox('rise2026', 0)" tabindex="0" role="button" aria-label="Open album: RISE 2026">
-										<img src="images/rise-2026-01.jpg" alt="Two MAdS LAB undergraduates in front of their poster at RISE 2026" />
-										<span class="album-count"><i class="fas fa-images"></i>4 photos</span>
-										<div class="album-cover-title">
-											<strong>RISE 2026</strong>
 											<span>Boston, MA · Click to see the album</span>
 										</div>
 									</div>
@@ -784,9 +775,9 @@
 										<div class="masonry-caption">Ready to welcome Little Thiago back!</div>
 									</div>
 
-									<div class="masonry-item" data-date="2026-11" onclick="openLightbox('fun', 3)">
-										<img src="images/fun-shades-of-green.jpg" alt="A MAdS LAB member with green hair laughing at a protein structure on screen" />
-										<div class="masonry-caption">Liana in her fifty shades of green.</div>
+									<div class="masonry-item" data-date="2026-12" onclick="openLightbox('fun', 3)">
+										<img src="images/fun-one-screen.jpg" alt="Three MAdS LAB members huddled together, staring at the same computer screen" />
+										<div class="masonry-caption">When the PCR results are finally up and everyone needs to see them first.</div>
 									</div>
 								</div>
 							</div>
@@ -1003,13 +994,6 @@
 				ps40: [
 					{ src: 'images/ps40-2026-01.jpg', caption: 'Boston, MA. Liana and Amy did an excellent job representing our team!' },
 				],
-				// Album "RISE 2026"
-				rise2026: [
-					{ src: 'images/rise-2026-01.jpg', caption: 'Boston, MA. Amalia and Ben did an excellent job representing our team!' },
-					{ src: 'images/rise-2026-02.jpg', caption: 'Amalia’s poster: Disrupting Gram-Negative Outer Membranes to Combat Antibiotic Resistance.' },
-					{ src: 'images/rise-2026-03.jpg', caption: 'Sharing our science at RISE.' },
-					{ src: 'images/rise-2026-04.jpg', caption: 'Ben’s poster: Mechanisms of Outer Membrane Biogenesis in Gram-Negative Bacteria.' },
-				],
 				// Album "ACS Spring 2026"
 				acs2026: [
 					{ src: 'images/acs-2026-01.jpg', caption: 'Atlanta, GA. Arezou Dilmaghani-Marand did an excellent job representing our team!' },
@@ -1025,7 +1009,7 @@
 					{ src: 'images/fun-style.jpg', caption: 'Science and style go hand in hand around here!' },
 					{ src: 'images/fun-qual-prep.jpg', caption: 'Let’s help Arezou get ready for her qualifying exam! Go, MAdS Team!' },
 					{ src: 'images/fun-welcome-back-thiago.jpg', caption: 'Ready to welcome Little Thiago back!' },
-					{ src: 'images/fun-shades-of-green.jpg', caption: 'Liana in her fifty shades of green.' },
+					{ src: 'images/fun-one-screen.jpg', caption: 'When the PCR results are finally up and everyone needs to see them first.' },
 				],
 				// Album "On the EXP Screens"
 				expscreens: [
@@ -1116,6 +1100,27 @@
 					{ src: 'images/mascot-penny-02.jpg', caption: 'Liana and Penny became good friends.' },
 				],
 			};
+
+			// Albums with only one photo: hide the photo count (top right) and the
+			// "Click to see the album" hint. A place name such as "Boston, MA" stays.
+			// Adding a second photo to the album's list brings both back automatically.
+			document.querySelectorAll('.album-cover').forEach(function(cover) {
+				const group = photoGroups[cover.id.replace('album-', '')];
+				if (!group || group.length !== 1) return;
+				const count = cover.querySelector('.album-count');
+				if (count) count.remove();
+				const hint = cover.querySelector('.album-cover-title span');
+				if (hint) {
+					const rest = hint.textContent.replace(/\s*·?\s*Click to see the album\s*$/, '').trim();
+					if (rest) {
+						hint.textContent = rest;
+					} else {
+						hint.remove();
+					}
+				}
+				const label = cover.getAttribute('aria-label');
+				if (label) cover.setAttribute('aria-label', label.replace('Open album: ', 'Open photo: '));
+			});
 
 			let currentGroup = 'art';
 			let currentPhoto = 0;
