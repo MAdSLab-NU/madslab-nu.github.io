@@ -292,3 +292,63 @@ body.no-sidebar #header {
         transform: none;
     }
 }
+/* ===== Phones: smaller hero titles and better spacing ===== */
+@media screen and (max-width: 736px) {
+	/* Page heroes (Research, Team, Publications, etc.) */
+	#page-hero {
+		height: calc(100svh - 44px) !important;
+	}
+	#page-hero .hero-content {
+		margin-top: 0 !important;
+		padding: 1em 1.5em !important;
+	}
+	#page-hero .hero-content h2 {
+		font-size: 2.5em !important;
+	}
+	#page-hero .hero-content .hero-tagline {
+		font-size: 1.2em !important;
+		line-height: 1.4 !important;
+	}
+	#page-hero .hero-scroll {
+		bottom: 3em !important;
+	}
+	#page-hero-caption {
+		font-size: 0.65em !important;
+		padding: 0 1.5em;
+		bottom: 0.5em !important;
+	}
+
+	/* Homepage: center the title and tagline on the screen */
+	body.homepage #header {
+		min-height: calc(100svh - 44px) !important;
+		display: flex !important;
+		flex-direction: column;
+		justify-content: center;
+		padding: 3em 1.5em 7em !important;
+	}
+	#header .inner {
+		top: 0 !important;
+		transform: none !important;
+		padding: 0 !important;
+	}
+	#header .inner h1 {
+		font-size: 2.6em !important;
+	}
+	#header .inner #hero-tagline {
+		font-size: 1.2em !important;
+		line-height: 1.4 !important;
+	}
+}
+/* ===== Phones: smaller funding logos ===== */
+@media screen and (max-width: 736px) {
+	.funding-grid {
+		gap: 1.25em !important;
+	}
+	.funding-grid img[src*="Howard_Hughes"],
+	.funding-grid img[src*="hgflogo"] {
+		height: 38px !important;
+	}
+	.funding-grid img[src*="NU_COS"] {
+		height: 64px !important;
+	}
+}
